@@ -1,0 +1,19 @@
+name: Display main menu version
+on:
+  push:
+    paths:
+      - scripts/add-menu-version.py
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/add-menu-version.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Display version 1.0 on main menu"
+          git push
